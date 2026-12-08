@@ -1,14 +1,14 @@
 
 variable "subscription_id" {
-  type        = string
+  type = string
 }
 
 variable "resource_group_name" {
-  type        = string
+  type = string
 }
 
 variable "storage_account_name" {
-  type        = string
+  type = string
 
   validation {
     condition = (
@@ -19,11 +19,11 @@ variable "storage_account_name" {
 }
 
 variable "location" {
-  type        = string
-  default     = "East US"
+  type    = string
+  default = "East US"
 }
 
 variable "environment" {
-  type        = string
-  default     = "Training"
+  type    = string
+  default = "Training"
 }
