@@ -49,11 +49,19 @@ jobs:
       
       - name: Terraform Validate
         run: terraform validate
-
       
       - name: Terraform Plan
-        run: terraform plan -out=tfplan
+        run: terraform plan -input=false -out=tfplan
 
-      
+      - name: Generate Plan File
+        run: terraform show tfplan > plan.txt
+
+      - name: Upload Terraform Plan Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: terraform-plan
+          path: terraform-plan.txt
+          retention-days: 5
+
       - name: Terraform Apply
         run: terraform apply -auto-approve tfplan
