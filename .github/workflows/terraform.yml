@@ -56,8 +56,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: terraform-plan
-          path: plan.txt
+          path: terraform-plan.txt
           retention-days: 5
+
 
       - name: Terraform Apply
         run: terraform apply -auto-approve tfplan
