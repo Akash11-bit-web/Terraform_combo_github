@@ -1,18 +1,18 @@
 
-import java.io.File;
-import java.util.Scanner;
+import java.sql.*;
 
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) throws Exception {
+        String username = args[0];
 
-        System.out.println("Enter file name:");
-        String fileName = sc.nextLine();
+        Connection con = DriverManager.getConnection(
+            "jdbc:mysql://localhost:3306/test", "root", "password"
+        );
 
-        File file = new File("/app/files/" + fileName);
+        Statement stmt = con.createStatement();
 
-        System.out.println(file.getAbsolutePath());
+        String query = "SELECT * FROM users WHERE name = '" + username + "'";
 
-        sc.close();
+        stmt.executeQuery(query);
     }
 }
