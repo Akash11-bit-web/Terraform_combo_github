@@ -1,18 +1,30 @@
 
-import java.sql.*;
+import java.io.IOException;
+import java.sql.Connection;
+import java.sql.Statement;
+import javax.servlet.http.HttpServlet;
+import javax.servlet.http.HttpServletRequest;
+import javax.servlet.http.HttpServletResponse;
 
-public class Main {
-    public static void main(String[] args) throws Exception {
-        String username = args[0];
+public class VulnerableServlet extends HttpServlet {
 
-        Connection con = DriverManager.getConnection(
-            "jdbc:mysql://localhost:3306/test", "root", "password"
-        );
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
+                         throws IOException {
 
-        Statement stmt = con.createStatement();
+        String username = request.getParameter("username");
 
-        String query = "SELECT * FROM users WHERE name = '" + username + "'";
+        try {
+            Connection con = Database.getConnection();
+            Statement stmt = con.createStatement();
 
-        stmt.executeQuery(query);
+            String query = "SELECT * FROM users WHERE username = '"
+                           + username + "'";
+
+            stmt.executeQuery(query);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
     }
 }
