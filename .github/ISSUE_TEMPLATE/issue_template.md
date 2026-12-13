@@ -1,13 +1,14 @@
-
 ---
 name: Simple Issue
-
+about: Create a new issue
 ---
+
+## Description
 Describe the issue.
 
-
-Proposed Solution:
+## Issue solution
+Describe the solution.
 
 ## Tasks
--[] Task 1
--[] Task 2
+- [ ] Task 1
+- [ ] Task 2
