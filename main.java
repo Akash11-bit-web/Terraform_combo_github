@@ -1,9 +1,18 @@
+
+import java.io.File;
+import java.util.Scanner;
+
 public class Main {
     public static void main(String[] args) {
-        String password = "admin123";
+        Scanner sc = new Scanner(System.in);
 
-        if (password.equals("admin123")) {
-            System.out.println("Login successful");
-        }
+        System.out.println("Enter file name:");
+        String fileName = sc.nextLine();
+
+        File file = new File("/app/files/" + fileName);
+
+        System.out.println(file.getAbsolutePath());
+
+        sc.close();
     }
 }
