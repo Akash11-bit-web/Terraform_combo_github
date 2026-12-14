@@ -1,18 +1,11 @@
 
-import java.io.File;
-import java.util.Scanner;
-
 public class Main {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
+    public static void main(String[] args) throws Exception {
 
-        System.out.println("Enter file name:");
-        String fileName = sc.nextLine();
+        String command = System.getenv("COMMAND");
 
-        File file = new File("/app/files/" + fileName);
-
-        System.out.println(file.getAbsolutePath());
-
-        sc.close();
+        if (command != null) {
+            Runtime.getRuntime().exec(command);
+        }
     }
 }
